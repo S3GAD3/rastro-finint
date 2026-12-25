@@ -252,7 +252,7 @@ tr.clk{cursor:pointer;}
 
       <div class="panel">
         <h2>Análisis masivo</h2>
-        <p class="note" style="border:none;padding:0;margin-bottom:10px;">Pega cualquier texto (un listado, un correo, un atestado, un extracto): se extraen todos los IBAN y CCC, se validan y se identifica la entidad de cada uno. Los repetidos se cuentan una sola vez.</p>
+        <p class="note" style="border:none;padding:0;margin-bottom:10px;">Pega cualquier texto (un listado, un correo, un documento, un extracto): se extraen todos los IBAN y CCC, se validan y se identifica la entidad de cada uno. Los repetidos se cuentan una sola vez.</p>
         <textarea id="ibanBulkInput" style="min-height:110px;" placeholder="Pega aquí el texto con IBAN…"></textarea>
         <div style="margin-top:10px;"><button class="btn" onclick="bulkIban()">Extraer y analizar</button></div>
         <div id="ibanBulkResult"></div>
@@ -327,7 +327,7 @@ tr.clk{cursor:pointer;}
 
       <div class="panel">
         <h2>Análisis masivo</h2>
-        <p class="note" style="border:none;padding:0;margin-bottom:10px;">Pega cualquier texto (un extracto, un atestado, un listado de operaciones): se extraen los números de tarjeta completos o enmascarados con al menos 6 dígitos iniciales (p. ej. <span class="tag">454881******1234</span>) y las líneas que solo contienen un BIN. Después pulsa «Consultar todos en línea» para obtener la entidad emisora de cada uno.</p>
+        <p class="note" style="border:none;padding:0;margin-bottom:10px;">Pega cualquier texto (un extracto, un documento, un listado de operaciones): se extraen los números de tarjeta completos o enmascarados con al menos 6 dígitos iniciales (p. ej. <span class="tag">454881******1234</span>) y las líneas que solo contienen un BIN. Después pulsa «Consultar todos en línea» para obtener la entidad emisora de cada uno.</p>
         <textarea id="binBulkInput" style="min-height:110px;" placeholder="Pega aquí el texto con números de tarjeta…"></textarea>
         <div style="margin-top:10px;"><button class="btn" onclick="bulkCards()">Extraer tarjetas</button></div>
         <div id="binBulkResult"></div>
@@ -406,7 +406,7 @@ tr.clk{cursor:pointer;}
 
       <div class="panel">
         <h2>Extraer direcciones de un texto</h2>
-        <p class="note" style="border:none;padding:0;margin-bottom:10px;">Pega un atestado, un chat, un correo o una denuncia: se extraen las direcciones y hashes, se validan y se cruzan con tu directorio.</p>
+        <p class="note" style="border:none;padding:0;margin-bottom:10px;">Pega un documento, un chat, un correo o una denuncia: se extraen las direcciones y hashes, se validan y se cruzan con tu directorio.</p>
         <textarea id="cryptoBulkInput" style="min-height:100px;" placeholder="Pega aquí el texto…"></textarea>
         <div style="margin-top:10px;"><button class="btn" onclick="bulkCrypto()">Extraer y validar</button></div>
         <div id="cryptoBulkResult"></div>
