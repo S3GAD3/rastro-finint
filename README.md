@@ -1,6 +1,6 @@
 # rastro-finint
 
-Módulo de investigación financiera del kit **rastro**. Cuatro herramientas para análisis de cuentas bancarias, tarjetas, criptoactivos y trazabilidad de movimientos, pensadas para investigación policial y ciberinteligencia.
+Módulo de investigación financiera del kit **rastro**. Cuatro herramientas para análisis de cuentas bancarias, tarjetas, criptoactivos y trazabilidad de movimientos, pensadas para la investigación en fuentes abiertas y la ciberinteligencia.
 
 **100% del lado del cliente. Sin backend, sin telemetría.** Todo el procesamiento ocurre en el navegador de quien lo usa y nada se persiste entre sesiones. La única excepción es la búsqueda de entidad por BIN, que consulta servicios externos solo cuando se pulsa «Buscar entidad» y envía únicamente el BIN.
 
@@ -37,7 +37,7 @@ Las tareas de análisis financiero básico (validar un IBAN, identificar una red
 - Detecta el formato automáticamente; para CSV/XLSX ofrece un mapeo de columnas corregible a mano.
 - **MT940/MT942**: interpreta los campos `:61:`/`:86:`, incluido el `:86:` estructurado con subcampos `?NN` (formato alemán/austriaco) o con códigos `/NAME/`, `/IBAN/`, `/REMI/`, `/EREF/`… (SWIFT, bancos neerlandeses y belgas), anulaciones (`RC`/`RD`) y varios extractos por fichero. Comprueba que cada extracto cuadra (saldo inicial + movimientos = saldo final) y que no hay huecos entre extractos consecutivos de la misma cuenta.
 - **CAMT.053/052/054**: lee cualquier versión del esquema (v2 a v8+), con ordenante/beneficiario y su IBAN, referencia EndToEnd y concepto. Desglosa los apuntes agrupados en lote cuando cada operación trae su importe, deja fuera los apuntes no contabilizados (p. ej. `PDNG`) indicándolo, y contrasta saldos de apertura/cierre y totales declarados (`TxsSummry`).
-- Calcula el **SHA-256 del fichero original** para la cadena de custodia.
+- Calcula el **SHA-256 del fichero original** para poder comprobar después su integridad.
 - Normaliza todo a un esquema común (fecha, cuenta, contraparte, concepto, importe, saldo).
 - Redacta un **resumen del análisis en lenguaje natural**: periodo cubierto, entradas/salidas/neto, evolución del saldo, contraparte de mayor volumen, movimiento más alto.
 - Señala **patrones que pueden merecer revisión** (heurísticas, no conclusiones): movimientos justo por debajo de 3.000 €, grupos de importes similares repetidos en pocos días con la misma contraparte, alto porcentaje de contrapartes sin identificar.
